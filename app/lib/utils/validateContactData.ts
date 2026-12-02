@@ -20,15 +20,15 @@ export function validateContactData(data: ContactFormData): string[] {
     errorsMessages.push(errors.EMAIL_ERROR);
   }
 
-  if (phoneNumber) {
-    if (
-      typeof phoneNumber !== 'string' ||
-      !regex.PHONE_NUMBER_PATTERN.test(phoneNumber) ||
-      phoneNumber.length < lengths.PHONE_NUMBER_MIN_LENGTH ||
-      phoneNumber.length > lengths.PHONE_NUMBER_MAX_LENGTH
-    ) {
-      errorsMessages.push(errors.PHONE_NUMBER_ERROR);
-    }
+  if (phoneNumber === undefined || phoneNumber === null || phoneNumber === '') {
+    errorsMessages.push(errors.PHONE_NUMBER_REQUIRED);
+  } else if (
+    typeof phoneNumber !== 'string' ||
+    !regex.PHONE_NUMBER_PATTERN.test(phoneNumber) ||
+    phoneNumber.length < lengths.PHONE_NUMBER_MIN_LENGTH ||
+    phoneNumber.length > lengths.PHONE_NUMBER_MAX_LENGTH
+  ) {
+    errorsMessages.push(errors.PHONE_NUMBER_ERROR);
   }
 
   if (

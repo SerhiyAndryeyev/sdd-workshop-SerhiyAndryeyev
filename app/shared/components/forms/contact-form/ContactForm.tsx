@@ -44,6 +44,7 @@ function ContactForm({ onSubmit, disabled = false }: Readonly<ContactFormProps>)
   const phoneSchema = z
     .string()
     .trim()
+    .min(1, tErrors('phoneNumberRequired'))
     .pipe(
       z.union([
         z.literal(''),
@@ -62,7 +63,7 @@ function ContactForm({ onSubmit, disabled = false }: Readonly<ContactFormProps>)
       .min(2, tErrors('nameMinLength'))
       .max(50, tErrors('nameMaxLength')),
     email: z.string().min(1, tErrors('emailRequired')).email(tErrors('emailInvalid')),
-    phoneNumber: phoneSchema.optional(),
+    phoneNumber: phoneSchema,
     message: z
       .string()
       .trim()
